@@ -76,7 +76,7 @@ export default class BaseIcon extends AuroElement {
    * @private
    * @param {string} category - The icon's category, such as `interface`.
    * @param {string} name - The icon's file name, without the extension.
-   * @returns {Promise<SVGElement|null>} The icon's `<svg>` element, or null if the response doesn't contain one.
+   * @returns {Promise<SVGElement|null>} The icon's `<svg>` element, or `null` if the response doesn't contain one.
    */
   async fetchIcon(category, name) {
     let iconHTML = "";
