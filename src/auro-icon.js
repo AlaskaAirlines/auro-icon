@@ -172,7 +172,7 @@ export class AuroIcon extends BaseIcon {
   }
 
   /**
-   * Returns the SVG to show, adjusted for `ariahidden`. Most library icons carry a built-in description that screen readers announce when `ariahidden` is "false". When `ariahidden` has any other value, screen readers skip the graphic, so the shown copy drops the description and its `aria-labelledby` reference. The loaded SVG keeps both, so they come back if `ariahidden` changes to "false".
+   * Returns the SVG to show, adjusted for `ariahidden`. Most library icons carry a built-in description that screen readers announce when `ariahidden` is `false`. When `ariahidden` has any other value, screen readers skip the graphic, so the shown copy drops the description and its `aria-labelledby` reference. The loaded SVG keeps both, so they come back if `ariahidden` changes to `false`.
    * @private
    * @param {SVGElement} svg - The icon's `<svg>` element, as loaded.
    * @returns {SVGElement} The `<svg>` element to show.
