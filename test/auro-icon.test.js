@@ -104,6 +104,29 @@ describe("auro-icon", () => {
     expect(span).to.have.attr("aria-hidden", "false");
   });
 
+  it("treats a boolean ariaHidden the same as its string value", async () => {
+    const el = await fixture(html`
+      <auro-icon category="interface" name="chevron-up" ariaHidden="true"></auro-icon>
+    `);
+
+    await waitUntil(() => el.svg, "Element did not become ready");
+    const span = el.shadowRoot.querySelector("span");
+
+    el.ariaHidden = false;
+    await el.updateComplete;
+
+    expect(el.ariaHidden).to.equal("false");
+    expect(el).to.have.attr("ariahidden", "false");
+    expect(span).to.have.attr("aria-hidden", "false");
+
+    el.ariaHidden = true;
+    await el.updateComplete;
+
+    expect(el.ariaHidden).to.equal("true");
+    expect(el).to.have.attr("ariahidden", "true");
+    expect(span).to.have.attr("aria-hidden", "true");
+  });
+
   describe("built-in SVG description", () => {
     const describedSvg =
       '<svg aria-labelledby="described__desc" role="img"><title/><desc id="described__desc">Described icon</desc></svg>';
@@ -173,6 +196,19 @@ describe("auro-icon", () => {
         "Description was not removed again",
       );
       expect(shown()).to.not.have.attr("aria-labelledby");
+    });
+
+    it("is kept when ariaHidden is set to boolean false", async () => {
+      const el = await fixture(html`
+        <auro-icon category="described" name="boolean" .ariaHidden=${false}></auro-icon>
+      `);
+      const shown = () => el.shadowRoot.querySelector("span svg");
+
+      await waitUntil(() => shown(), "Element did not become ready");
+      await el.updateComplete;
+
+      expect(shown().querySelector("desc")).to.exist;
+      expect(shown()).to.have.attr("aria-labelledby", "described__desc");
     });
   });
 
