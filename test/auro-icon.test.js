@@ -210,6 +210,44 @@ describe("auro-icon", () => {
       expect(shown().querySelector("desc")).to.exist;
       expect(shown()).to.have.attr("aria-labelledby", "described__desc");
     });
+
+    it("is removed when ariaHidden is set to boolean true", async () => {
+      const el = await fixture(html`
+        <auro-icon category="described" name="boolean-true" .ariaHidden=${true}></auro-icon>
+      `);
+      const shown = () => el.shadowRoot.querySelector("span svg");
+
+      await waitUntil(() => shown(), "Element did not become ready");
+      await el.updateComplete;
+
+      expect(shown().querySelector("desc")).to.not.exist;
+      expect(shown()).to.not.have.attr("aria-labelledby");
+    });
+
+    it("comes back when ariaHidden changes from boolean true to false after render, and goes again when it changes back", async () => {
+      const el = await fixture(html`
+        <auro-icon category="described" name="boolean-toggled" .ariaHidden=${true}></auro-icon>
+      `);
+      const shown = () => el.shadowRoot.querySelector("span svg");
+
+      await waitUntil(() => shown(), "Element did not become ready");
+      await el.updateComplete;
+      expect(shown().querySelector("desc")).to.not.exist;
+
+      el.ariaHidden = false;
+      await waitUntil(
+        () => shown().querySelector("desc"),
+        "Description did not come back",
+      );
+      expect(shown()).to.have.attr("aria-labelledby", "described__desc");
+
+      el.ariaHidden = true;
+      await waitUntil(
+        () => !shown().querySelector("desc"),
+        "Description was not removed again",
+      );
+      expect(shown()).to.not.have.attr("aria-labelledby");
+    });
   });
 
   it("applies the documented appearance and onDark defaults to both elements", async () => {
