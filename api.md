@@ -101,6 +101,8 @@ Auro interfaces.
 | --ds-auro-icon-color | `!customColor` | Color of the icon. Ignored when `customColor` is set. |
 | --ds-auro-icon-size  |                | Width and height of the icon.                         |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Basic
 
@@ -114,7 +116,6 @@ Auro interfaces.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon category="interface" name="pin-trip-filled"&gt;Your trip starts here&lt;/auro-icon&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -139,7 +140,6 @@ Screen readers skip the icon's graphic and read the label, so you don't need to 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/access-rec.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/access-rec.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon label category="in-flight" name="wifi"&gt;Your flight is enabled with super fast Wi-Fi&lt;/auro-icon&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -158,7 +158,6 @@ By default, screen readers skip the icon's graphic. To expose it, set `ariaHidde
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/aria-hidden.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/aria-hidden.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon category="interface" name="pin-trip-filled" ariaHidden="false"&gt;&lt;/auro-icon&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -177,7 +176,6 @@ To describe an icon to screen readers without showing any text, put the descript
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/access-descr.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/access-descr.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon category="interface" name="pin-trip-filled"&gt;Your trip starts here!&lt;/auro-icon&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -198,7 +196,6 @@ By default, the icon uses the standard text-and-icon color, or the color of its 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/custom-color.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/custom-color.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon category="interface" name="pin-trip-filled"&gt;&lt;/auro-icon&gt; Default color&lt;br/&gt;
 &lt;auro-icon category="interface" name="pin-trip-filled" customColor&gt;&lt;/auro-icon&gt; Inherits the surrounding text color&lt;br/&gt;
 &lt;auro-icon category="interface" name="pin-trip-filled" customColor style="color: orange;"&gt;&lt;/auro-icon&gt; Uses the color from its style attribute</code></pre>
@@ -219,7 +216,6 @@ Set the `--ds-auro-icon-size` custom property to change the icon's size. It sets
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/custom-size.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/custom-size.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon style="--ds-auro-icon-size: 30rem;" category="interface" name="pin-trip-filled" variant="statusSuccess"&gt;Your trip starts here&lt;/auro-icon&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -232,15 +228,15 @@ Add the `customSvg` attribute and put your own `<svg>` in the `svg` slot to show
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/custom-svg.html) -->
 <!-- The below content is automatically added from ../apiExamples/custom-svg.html -->
 <auro-icon customSvg>
-    Trip location
+  Trip location
 <svg slot="svg" viewBox="0 0 24 24" style="fill: currentColor;"><path d="M10.045 3.345a.75.75 0 0 1 .785-.714l.05.003a.75.75 0 0 1-.082 1.498l-.04-.002a.75.75 0 0 1-.713-.785m-1.217.22a.75.75 0 0 1-.357 1l-.034.016a.75.75 0 0 1-.655-1.35l.047-.022a.75.75 0 0 1 .999.357m3.949.186a.75.75 0 0 1 1.012-.318l.045.023a.75.75 0 0 1-.703 1.326l-.035-.019a.75.75 0 0 1-.319-1.012M6.508 5.057a.75.75 0 0 1 .2 1.041l-.01.017a.75.75 0 1 1-1.246-.836l.014-.022a.75.75 0 0 1 1.042-.2m8.577.22a.75.75 0 0 1 1.038.218l.028.044a.75.75 0 0 1-1.264.808l-.02-.032a.75.75 0 0 1 .218-1.038m6.02 7.014c0-2.789-2.44-4.88-4.88-4.88s-4.881 2.091-4.881 4.88q0 2.559 4.11 8.496l.199.285.055.068a.697.697 0 0 0 1.088-.068q4.31-6.16 4.309-8.781m-6.275 0a1.394 1.394 0 1 1 2.789 0 1.394 1.394 0 0 1-2.789 0M4.635 10.704a1.74 1.74 0 1 0 0-3.48 1.74 1.74 0 0 0 0 3.48"></path></svg>
 </auro-icon>
 <auro-icon customSvg variant="statusSuccess">
-    Trip location
+  Trip location
 <svg slot="svg" viewBox="0 0 24 24" style="fill: currentColor;"><path d="M10.045 3.345a.75.75 0 0 1 .785-.714l.05.003a.75.75 0 0 1-.082 1.498l-.04-.002a.75.75 0 0 1-.713-.785m-1.217.22a.75.75 0 0 1-.357 1l-.034.016a.75.75 0 0 1-.655-1.35l.047-.022a.75.75 0 0 1 .999.357m3.949.186a.75.75 0 0 1 1.012-.318l.045.023a.75.75 0 0 1-.703 1.326l-.035-.019a.75.75 0 0 1-.319-1.012M6.508 5.057a.75.75 0 0 1 .2 1.041l-.01.017a.75.75 0 1 1-1.246-.836l.014-.022a.75.75 0 0 1 1.042-.2m8.577.22a.75.75 0 0 1 1.038.218l.028.044a.75.75 0 0 1-1.264.808l-.02-.032a.75.75 0 0 1 .218-1.038m6.02 7.014c0-2.789-2.44-4.88-4.88-4.88s-4.881 2.091-4.881 4.88q0 2.559 4.11 8.496l.199.285.055.068a.697.697 0 0 0 1.088-.068q4.31-6.16 4.309-8.781m-6.275 0a1.394 1.394 0 1 1 2.789 0 1.394 1.394 0 0 1-2.789 0M4.635 10.704a1.74 1.74 0 1 0 0-3.48 1.74 1.74 0 0 0 0 3.48"></path></svg>
 </auro-icon>
 <auro-icon customSvg variant="statusError">
-    Trip location
+  Trip location
 <svg slot="svg" viewBox="0 0 24 24" style="fill: currentColor;"><path d="M10.045 3.345a.75.75 0 0 1 .785-.714l.05.003a.75.75 0 0 1-.082 1.498l-.04-.002a.75.75 0 0 1-.713-.785m-1.217.22a.75.75 0 0 1-.357 1l-.034.016a.75.75 0 0 1-.655-1.35l.047-.022a.75.75 0 0 1 .999.357m3.949.186a.75.75 0 0 1 1.012-.318l.045.023a.75.75 0 0 1-.703 1.326l-.035-.019a.75.75 0 0 1-.319-1.012M6.508 5.057a.75.75 0 0 1 .2 1.041l-.01.017a.75.75 0 1 1-1.246-.836l.014-.022a.75.75 0 0 1 1.042-.2m8.577.22a.75.75 0 0 1 1.038.218l.028.044a.75.75 0 0 1-1.264.808l-.02-.032a.75.75 0 0 1 .218-1.038m6.02 7.014c0-2.789-2.44-4.88-4.88-4.88s-4.881 2.091-4.881 4.88q0 2.559 4.11 8.496l.199.285.055.068a.697.697 0 0 0 1.088-.068q4.31-6.16 4.309-8.781m-6.275 0a1.394 1.394 0 1 1 2.789 0 1.394 1.394 0 0 1-2.789 0M4.635 10.704a1.74 1.74 0 1 0 0-3.48 1.74 1.74 0 0 0 0 3.48"></path></svg>
 </auro-icon>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -249,7 +245,6 @@ Add the `customSvg` attribute and put your own `<svg>` in the `svg` slot to show
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/custom-svg.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/custom-svg.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon customSvg&gt;
   Trip location
   &lt;svg slot="svg" viewBox="0 0 24 24" style="fill: currentColor;"&gt;&lt;path d="M10.045 3.345a.75.75 0 0 1 .785-.714l.05.003a.75.75 0 0 1-.082 1.498l-.04-.002a.75.75 0 0 1-.713-.785m-1.217.22a.75.75 0 0 1-.357 1l-.034.016a.75.75 0 0 1-.655-1.35l.047-.022a.75.75 0 0 1 .999.357m3.949.186a.75.75 0 0 1 1.012-.318l.045.023a.75.75 0 0 1-.703 1.326l-.035-.019a.75.75 0 0 1-.319-1.012M6.508 5.057a.75.75 0 0 1 .2 1.041l-.01.017a.75.75 0 1 1-1.246-.836l.014-.022a.75.75 0 0 1 1.042-.2m8.577.22a.75.75 0 0 1 1.038.218l.028.044a.75.75 0 0 1-1.264.808l-.02-.032a.75.75 0 0 1 .218-1.038m6.02 7.014c0-2.789-2.44-4.88-4.88-4.88s-4.881 2.091-4.881 4.88q0 2.559 4.11 8.496l.199.285.055.068a.697.697 0 0 0 1.088-.068q4.31-6.16 4.309-8.781m-6.275 0a1.394 1.394 0 1 1 2.789 0 1.394 1.394 0 0 1-2.789 0M4.635 10.704a1.74 1.74 0 1 0 0-3.48 1.74 1.74 0 0 0 0 3.48"&gt;&lt;/path&gt;&lt;/svg&gt;
@@ -295,7 +290,6 @@ With the `label` attribute, add an Auro typography class to `auro-icon` to style
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/typography.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/typography.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon category="interface" name="chevron-right" label class="body-default"&gt;Icon with a body-default label (recommended)&lt;/auro-icon&gt;
 &lt;div class="body-default"&gt;&lt;auro-icon category="interface" name="chevron-right"&gt;&lt;/auro-icon&gt;Icon inside a body-default container&lt;/div&gt;
 &lt;auro-icon category="interface" name="chevron-right"&gt;&lt;/auro-icon&gt;&lt;span class="body-default"&gt;Icon next to body-default text&lt;/span&gt;
@@ -352,7 +346,6 @@ Use `variant` to color a single-color icon by meaning.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/visual-state.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/visual-state.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-icon category="interface" name="pin-trip-filled"&gt;&lt;/auro-icon&gt; Default&lt;br /&gt;
 &lt;auro-icon category="interface" name="pin-trip-filled" variant="disabled"&gt;&lt;/auro-icon&gt; Disabled&lt;br /&gt;
 &lt;auro-icon category="interface" name="pin-trip-filled" variant="muted"&gt;&lt;/auro-icon&gt; Muted&lt;br /&gt;
@@ -396,7 +389,6 @@ On dark backgrounds, add `appearance="inverse"`. Only the `disabled`, `muted`, a
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/appearance-inverse.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/appearance-inverse.html -->
-
 <pre class="language-html"><code class="language-html">&lt;span style="color: var(--ds-basic-color-texticon-inverse)"&gt;
   &lt;auro-icon category="interface" name="pin-trip-filled" appearance="inverse"&gt;&lt;/auro-icon&gt; Default&lt;br /&gt;
   &lt;auro-icon category="interface" name="pin-trip-filled" appearance="inverse" variant="disabled"&gt;&lt;/auro-icon&gt; Disabled&lt;br /&gt;
@@ -423,7 +415,6 @@ Tail logo fallback: <auro-icon category="logos" name="tail-INVALID"></auro-icon>
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/fallback.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/fallback.html -->
-
 <pre class="language-html"><code class="language-html">&lt;!-- Default fallback --&gt;
 Default fallback: &lt;auro-icon category="interface" name="icon-INVALID"&gt;&lt;/auro-icon&gt;
 &#10;&lt;!-- Tail logo fallback --&gt;
@@ -437,7 +428,6 @@ Restyle the component by changing the values of the following custom properties.
 
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
 <!-- The below code snippet is automatically added from ./../src/styles/tokens.scss -->
-
 <pre class="language-scss"><code class="language-scss">@use "@aurodesignsystem/design-tokens/dist/legacy/auro-classic/SCSSVariables" as vac;
 @use "@aurodesignsystem/design-tokens/dist/themes/alaska/SCSSVariables--alaska" as v;
 &#10;:host {
@@ -447,4 +437,5 @@ Restyle the component by changing the values of the following custom properties.
 &#10;  // SIZE
   --ds-auro-icon-size: var(--ds-size-300, #{vac.$ds-size-300});
 }</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:END -->
