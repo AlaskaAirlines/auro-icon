@@ -80,6 +80,53 @@ describe("auro-icon", () => {
     expect(labelDiv).to.not.have.class("util_displayHiddenVisually");
   });
 
+  it("resizing the icon does not resize or restyle its label", async () => {
+    const wrapper = await fixture(html`
+      <div style="font-size: 14px; line-height: 20px;">
+        <auro-icon
+          category="interface"
+          name="chevron-up"
+          label
+          style="--ds-auro-icon-size: 120px;"
+        >
+          <span id="label-text">Label text</span>
+        </auro-icon>
+      </div>
+    `);
+    const el = wrapper.querySelector("auro-icon");
+    const labelText = wrapper.querySelector("#label-text");
+
+    await waitUntil(() => el.svg, "Element did not become ready");
+    await el.updateComplete;
+
+    const svg = el.shadowRoot.querySelector(".svgWrapper svg");
+    const svgWrapper = el.shadowRoot.querySelector(".svgWrapper");
+    const labelWrapper = el.shadowRoot.querySelector(".labelWrapper");
+    const componentWrapper = el.shadowRoot.querySelector(".componentWrapper");
+
+    // The icon itself takes the requested size.
+    expect(getComputedStyle(svgWrapper).width).to.equal("120px");
+    expect(getComputedStyle(svgWrapper).height).to.equal("120px");
+    expect(getComputedStyle(svg).width).to.equal("120px");
+    expect(getComputedStyle(svg).height).to.equal("120px");
+
+    // The label keeps the typography it inherits from its surroundings.
+    expect(getComputedStyle(labelWrapper).fontSize).to.equal("14px");
+    expect(getComputedStyle(labelText).fontSize).to.equal("14px");
+    expect(getComputedStyle(labelWrapper).lineHeight).to.equal("20px");
+    expect(getComputedStyle(labelText).lineHeight).to.equal("20px");
+    expect(labelWrapper.getBoundingClientRect().height).to.equal(20);
+
+    // The label stays vertically centered next to the resized icon.
+    const iconRect = svgWrapper.getBoundingClientRect();
+    const labelRect = labelWrapper.getBoundingClientRect();
+    const iconCenter = iconRect.top + iconRect.height / 2;
+    const labelCenter = labelRect.top + labelRect.height / 2;
+
+    expect(getComputedStyle(componentWrapper).alignItems).to.equal("center");
+    expect(Math.abs(iconCenter - labelCenter)).to.be.lessThan(1);
+  });
+
   it("default accessibility", async () => {
     const el = await fixture(html`
       <auro-icon category="interface" name="chevron-up"></auro-icon>

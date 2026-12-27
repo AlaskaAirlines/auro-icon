@@ -28,7 +28,7 @@ svg {
 
 .componentWrapper {
   display: flex;
-  line-height: var(--ds-auro-icon-size);
+  align-items: center;
 }
 
 .svgWrapper {
@@ -44,8 +44,7 @@ svg {
   margin-left: var(--ds-size-50, vac.$ds-size-50);
 
   ::slotted(*) {
-    // This is to make the icon and label vertically align properly in the middle
+    // Keep the label's surrounding line-height instead of inheriting the icon size
     line-height: inherit !important; // stylelint-disable-line declaration-no-important
   }
 }
-
